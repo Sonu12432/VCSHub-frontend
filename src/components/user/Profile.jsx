@@ -34,7 +34,6 @@ const Profile = () => {
     <div className="min-h-screen bg-white">
       <Navbar />
 
-      {/* Navigation Tabs - Dark theme to match the original inline styles */}
       <div className="bg-gray-900 pt-4 px-4 sm:px-6 lg:px-8 border-b border-gray-700">
         <div className="max-w-7xl mx-auto flex gap-6">
           <button
@@ -55,7 +54,6 @@ const Profile = () => {
         </div>
       </div>
 
-      {/* Floating Logout Button */}
       <button
         onClick={() => {
           localStorage.removeItem("token");

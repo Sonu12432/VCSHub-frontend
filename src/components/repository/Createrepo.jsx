@@ -6,9 +6,8 @@ const apiUrl = import.meta.env.VITE_API_URL;
 
 const CreateRepo = () => {
   const navigate = useNavigate();
-  const { currentUser } = useAuth(); // Grabbing the logged-in userID
+  const { currentUser } = useAuth();
 
-  // UI State
   const [uiState, setUiState] = useState({
     name: "",
     description: "",
@@ -16,18 +15,15 @@ const CreateRepo = () => {
     addReadme: true,   // Checkbox toggle
   });
 
-  // Network State
   const [status, setStatus] = useState({ 
     loading: false, 
     error: null, 
     success: false 
   });
 
-  // Handle Input Changes
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
     
-    // Convert radio button string values back to Booleans for Mongoose
     if (name === "isPublic") {
       setUiState({ ...uiState, isPublic: value === "true" });
       return;
@@ -39,26 +35,22 @@ const CreateRepo = () => {
     });
   };
 
-  // Form Submission & Axios Call
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus({ loading: true, error: null, success: false });
 
-    // EXACT MAP TO MONGOOSE SCHEMA
     const schemaPayload = {
       name: uiState.name,
       description: uiState.description,
       visibility: uiState.isPublic,
       content: uiState.addReadme ? ["README.md"] : [], // Array of Strings
-      issues: [], // Starts empty
+      issues: [],
       owner: currentUser,
     };
 
     try {
-      // Grabbing the JWT token saved during Login/Signup
       const token = localStorage.getItem("token");
 
-      // Making the Axios POST request to the Express backend
       const res = await axios.post(`${apiUrl}/repo/create`, schemaPayload, {
         headers: {
           "Authorization": `Bearer ${token}` 
@@ -75,7 +67,6 @@ const CreateRepo = () => {
     } catch (error) {
       console.error("Failed to create repository:", error);
       
-      // Safely grabbing the error message from the Express backend
       const errorMessage = error.response?.data?.message || "Failed to create repository. Please try again.";
       setStatus({ loading: false, error: errorMessage, success: false });
     }
@@ -90,14 +81,12 @@ const CreateRepo = () => {
         </p>
       </div>
 
-      {/* Error Banner */}
       {status.error && (
         <div className="mb-4 p-3 bg-red-50 text-red-700 border border-red-200 rounded-md text-sm">
           {status.error}
         </div>
       )}
 
-      {/* Success Banner */}
       {status.success && (
         <div className="mb-4 p-3 bg-green-50 text-green-700 border border-green-200 rounded-md text-sm">
           Repository created successfully! Redirecting...

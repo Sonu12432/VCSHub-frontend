@@ -7,8 +7,7 @@ const Dashboard = () => {
   const [repositories, setRepositories] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState([]);
-  
-  // 1. REPLACED state for Starred Repositories
+
   const [starredRepos, setStarredRepos] = useState([]);
 
   useEffect(() => {
@@ -27,7 +26,6 @@ const Dashboard = () => {
       }
     };
 
-    // 2. NEW Fetch Logic for Starred Repos
     const fetchStarredRepos = async () => {
       try {
         const response = await fetch(`${apiUrl}/user/starred`, {
@@ -69,7 +67,6 @@ const Dashboard = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           
-          {/* 3. REPLACED LEFT ASIDE: Starred Repositories */}
           <aside className="lg:col-span-1 space-y-4">
             <h3 className="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-3 flex items-center gap-2">
               <svg className="w-4 h-4 text-yellow-500 fill-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -104,7 +101,6 @@ const Dashboard = () => {
                 </div>
               ))}
               
-              {/* Empty State */}
               {starredRepos.length === 0 && (
                 <div className="text-center p-4 bg-white border border-dashed border-gray-300 rounded-md">
                   <p className="text-gray-500 text-xs">
@@ -115,7 +111,7 @@ const Dashboard = () => {
             </div>
           </aside>
 
-          {/* MAIN CONTENT: Your Repositories */}
+          {/* MAIN CONTENT: My Repositories */}
           <main className="lg:col-span-2 bg-white border border-gray-200 rounded-lg p-6 shadow-sm">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-xl font-semibold text-gray-900">
